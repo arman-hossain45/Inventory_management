@@ -1,0 +1,88 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>চালান হিসাব</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f3f4f6;color:#111}
+header{position:sticky;top:0;background:#0f766e;color:#fff;padding:8px 10px;z-index:5}header b{font-size:17px}
+nav{display:flex;gap:6px;margin-top:6px}nav button{flex:1;padding:8px;border:0;border-radius:6px;background:#14b8a6;color:#fff;font-size:14px}nav button.on{background:#fff;color:#0f766e;font-weight:700}
+main{padding:10px;max-width:700px;margin:auto}
+.bar{display:flex;gap:6px;margin-bottom:8px}.bar input{flex:1}.bar button{width:44px}
+input,select,button{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;min-width:0}
+button{background:#0f766e;color:#fff;border:0}button.r{background:#dc2626}button.g{background:#64748b}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.tot div{background:#fff;border-radius:8px;padding:8px}.tot small{color:#64748b;display:block}.tot b{font-size:17px}
+#sq{width:100%;margin-bottom:8px}
+details{background:#fff;border-radius:8px;margin-bottom:5px}summary{padding:10px;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+.nm{font-weight:600}.cs{color:#0f766e;white-space:nowrap;font-size:13px}.on1 .nm:before{content:"● ";color:#f59e0b}
+.in{padding:0 10px 10px}.in h4{margin:8px 0 4px;font-size:13px;color:#475569}.in .p{display:grid;grid-template-columns:1fr 1fr;gap:6px}.in label{font-size:12px;color:#64748b}.in input{width:100%}
+.inf{background:#ecfdf5;border-radius:6px;padding:6px;font-size:13px;margin-top:8px}
+h3{margin:14px 0 6px}.card{background:#fff;border-radius:8px;padding:8px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}td,th{padding:5px;border-bottom:1px solid #e5e7eb;text-align:right}td:first-child,th:first-child{text-align:left}
+.st{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:4px;margin-bottom:6px;background:#fff;padding:6px;border-radius:8px}.st input{width:100%;padding:6px}
+.p4{display:grid;grid-template-columns:1fr 1fr;gap:8px}.p4 label{font-size:12px;color:#64748b}.p4 input{width:100%;margin-top:2px;font-size:16px}
+.w{background:#fef3c7;padding:8px;border-radius:6px;margin-bottom:8px}.row{display:flex;gap:6px;flex-wrap:wrap}
+</style></head><body>
+<header><b>চালান হিসাব</b><nav><button data-t="d">আজকের হিসাব</button><button data-t="m">মাসিক</button><button data-t="s">সেটিং</button></nav></header>
+<main id="v"></main>
+<script>
+const DEF=[["পাইনএপেল — ৪৮", 48, 3.77, 4, 0], ["ক্রিম বিস্কুট (চকলেট) — ৪৮", 48, 4, 4.25, 0], ["সুগার ক্রাশ — ৪৮", 48, 3.69, 4, 0], ["এনার্জি — ৪৮", 48, 3.62, 3.84, 0], ["সুইট অ্যান্ড সল্টি — ৪৮", 48, 0, 0, 0], ["fruity bite", 24, 7.56, 8, 0], ["লেক্সাস — ৪৮", 48, 3.55, 3.77, 0], ["পটাটা — 72", 72, 3.57, 3.79, 0], ["মিল্ক সি — ৪৮", 48, 3.77, 4, 0], ["পাইনএপেল — ২৪", 24, 7.54, 8, 0], ["ক্রিম বিস্কুট (চকলেট) — ২৪", 24, 7.69, 8.16, 0], ["সুগার ক্রাশ — ২৪", 24, 7.21, 7.66, 0], ["এনার্জি — ২৪", 24, 7.54, 8.16, 0], ["orange— ২৪", 24, 7.35, 7.79, 0], ["মিল্ক শক্তি — ২৪", 24, 7.54, 8, 0], ["ক্রিম স্যান্ডউইচ — ২৪", 24, 7.54, 8, 0], ["চয়েস — ২৪", 24, 15.09, 16, 0], ["ডেলিসিয়াস — ২৪", 24, 14.49, 15.33, 0], ["কোকোনাট — ২৪", 24, 14.49, 15.33, 0], ["Dry cake — 48", 48, 7.24, 7.66, 0], ["পটাটা — ২৪", 24, 15.09, 16, 0], ["চকো চিপস কুকিজ 24", 24, 15.09, 16, 0], ["ফ্যান্টাসি কুকিজ (৭৫ গ্রাম)", 24, 47.79, 51, 0], ["ফ্যান্টাসি কুকিজ (১৭৫ গ্রাম)", 12, 108.67, 115, 0], ["ফ্যান্টাসি কুকিজ (৪০০ গ্রাম)", 6, 241.51, 255, 0], ["চকো চিপস কুকিজ ফ্যামিলি", 8, 49.75, 53, 0], ["ডেলিসিয়াস কুকিজ ফ্যামিলি", 8, 39.57, 42, 0], ["কোকোনাট ফ্যামিলি", 8, 38.05, 40, 0], ["টি পার্টনার ফ্যামিলি", 6, 39.62, 42, 0], ["বাটার কুকিজ (৬০০ গ্রাম)", 8, 113, 120, 0], ["বাটার কুকিজ (৭৫০ গ্রাম)", 6, 150.94, 160, 0], ["লেক্সাস ফ্যামিলি", 10, 56.6, 60, 0], ["এনার্জি ফ্যামিলি", 6, 36.57, 38.66, 0], ["অরেঞ্জ ফ্যামিলি", 8, 29.63, 31.4, 0], ["সল্টেড কুকিজ ফ্যামিলি", 6, 39.57, 42, 0], ["সুগার ক্রাশ ফ্যামিলি", 6, 0, 0, 0], ["মিল্ক মেরি ফ্যামিলি", 8, 39.57, 42, 0], ["রেগুলার টোস্ট", 6, 39.57, 42, 0], ["সুইট টোস্ট", 6, 51.9, 55, 0], ["এনরোবিং — ৫ টাকা", 6, 138.16, 145, 0], ["এনরোবিং — ১০ টাকা", 4, 173.75, 185, 0], ["মোল্ডিং", 6, 325.66, 350, 0], ["ডেইলি মিল্ক — ৫ টাকা", 12, 129.6, 139, 0], ["ডেইলি মিল্ক — ১০ টাকা", 8, 161.28, 174, 0], ["মিল্ক মামা ওয়েফার — ৫ টাকা", 72, 3.6, 3.88, 0], ["কলেট মামা ওয়েফার — ৫ টাকা", 72, 3.7, 3.88, 0], ["strawberry মামা ওয়েফার — ৫ টাকা", 72, 3.6, 3.88, 0], ["মিল্ক মামা ওয়েফার — ১০ টাকা", 4, 141.9, 153, 0], ["চকলেট মামা ওয়েফার — ১০ টাকা", 4, 145, 155, 0], ["কোকোমামা ওয়েফার — ১০ টাকা", 4, 141.9, 153, 0], ["স্যান্ডউইচ", 4, 177.54, 190, 0], ["৯০ গ্রাম স্ট্রবেরি ওয়েফার", 6, 152.28, 162, 0], ["২ টাকার ক্যান্ডি", 6, 283, 300, 0], ["কফি ক্যান্ডি পাতা", 1, 67.28, 0, 0], ["ধনিয়ার গুঁড়া", 1, 21, 0, 0], ["হলুদ গুঁড়া (৫০ গ্রাম)", 1, 26, 0, 0], ["হলুদ গুঁড়া (১০০ গ্রাম)", 1, 47, 0, 0], ["১. মুরগির মসলা", 1, 13, 0, 0], ["চানাচুর (২২ গ্রাম)", 24, 7.49, 8, 0], ["চানাচুর (১৫০ গ্রাম)", 10, 36.7, 39, 0], ["Morich (100g)", 1, 51, 0, 0], ["enrobing 2 taka", 6, 246.28, 262, 0], ["Dry cake — family", 6, 113, 120, 0]];
+const K='chalan_v1';let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.products)S={products:DEF.map((p,i)=>({id:'p'+i,name:p[0],c:p[1],b:p[2],s:p[3],o:p[4]})),days:{},nid:DEF.length};
+function mig(o){for(const k of Object.keys(o.days))if(!k.includes('_')){o.days[k+'_1']=o.days[k];delete o.days[k]}
+for(const k of Object.keys(o.days)){const m=k.match(/^(.*)_([12])$/);if(!m)continue;for(const id in o.days[k].r){const r=o.days[k].r[id];if(r.sc||r.sp){const z=o.days[m[1]+'_0']=o.days[m[1]+'_0']||{r:{},dm:[]};const t=z.r[id]=z.r[id]||{};t.sc=(parseFloat(t.sc)||0)+(parseFloat(r.sc)||0);t.sp=(parseFloat(t.sp)||0)+(parseFloat(r.sp)||0)}delete r.sc;delete r.sp}}return o}
+let warn=false;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){warn=true}};
+const n=x=>parseFloat(x)||0,f=x=>(Math.round(x*100)/100).toLocaleString('en-IN'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const two=x=>String(x).padStart(2,'0');
+const tod=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+let date=tod(),tab='d',q='',mo=date.slice(0,7),gv=1;const dk=()=>date+'_'+gv;
+const g=(p,r)=>({in:n(r.sc)*p.c+n(r.sp),is:n(r.ic)*p.c+n(r.ip),rt:n(r.rc)*p.c+n(r.rp)});
+const cl=(p,r,o)=>{const x=g(p,r);return o+x.in-x.is+x.rt};
+function calc(p,r,o){const x=g(p,r),net=x.is-x.rt,c=o+x.in-x.is+x.rt;return{...x,net,sale:net*n(p.s),cost:net*n(p.b),profit:net*(n(p.s)-n(p.b)),close:c,val:c*n(p.b)}}
+function openMap(d){const m={};S.products.forEach(p=>m[p.id]=n(p.o));Object.keys(S.days).sort().forEach(k=>{if(k>=d)return;const r=S.days[k].r;S.products.forEach(p=>{m[p.id]=cl(p,r[p.id]||{},m[p.id])})});return m}
+const cs=(p,x)=>{const c=Math.floor(x/p.c);return 'স্টক: '+(c?c+' কার্টন ':'')+f(x-c*p.c)+' পিস'};
+const gd=d=>S.days[d]||(S.days[d]={r:{},dm:[]});
+const pname=id=>(S.products.find(p=>p.id==id)||{name:'?'}).name;
+function dmVal(d){return (d.dm||[]).reduce((a,x)=>{const p=S.products.find(p=>p.id==x.id);return a+(p?n(x.pcs)*n(p.s):0)},0)}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+ $('v').innerHTML=(warn?'<div class="w">⚠ ডাটা সেভ হচ্ছে না। ফাইলটি ব্রাউজারে সরাসরি খুলুন।</div>':'')+({d:rDay,m:rMon,s:rSet}[tab])();
+ if(tab=='d'&&gv!='t'){list();tot();dml()}}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;render()}};
+function mv(k){const d=new Date(date+'T00:00:00');d.setDate(d.getDate()+k);date=d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());render()}
+const hd=()=>`<div class="bar"><button onclick="mv(-1)">‹</button><input type="date" value="${date}" onchange="if(this.value){date=this.value;render()}"><button onclick="mv(1)">›</button></div><div class="bar">${[1,2].map(i=>`<button style="width:auto;flex:1" class="${gv==i?'':'g'}" onclick="gv=${i};render()">গাড়ি ${i}</button>`).join('')}<button style="width:auto;flex:1" class="${gv=='t'?'':'g'}" onclick="gv='t';render()">দিনের মোট</button></div>`;
+function rTot(){const R=[1,2].map(i=>{const k=date+'_'+i,d=S.days[k]||{r:{},dm:[]};let a={sale:0,cost:0,profit:0,val:0};S.products.forEach(p=>{const c=calc(p,d.r[p.id]||{},0);for(const x in a)a[x]+=c[x]});a.dm=dmVal(d);a.dv=a.sale-a.dm;return a});
+const L=[['মোট বিক্রয়','sale'],['ক্রয় খরচ','cost'],['লাভ','profit'],['ড্যামেজ','dm'],['ডেলিভারি অ্যামাউন্ট','dv']];
+return `<table><tr><th></th><th>গাড়ি ১</th><th>গাড়ি ২</th><th>মোট</th></tr>${L.map(([t,k])=>`<tr><td>${t}</td><td>${f(R[0][k])}</td><td>${f(R[1][k])}</td><td><b>${f(R[0][k]+R[1][k])}</b></td></tr>`).join('')}<tr><td>স্টকের মূল্য (দিন শেষে)</td><td></td><td></td><td><b>${f((dc=>S.products.reduce((s,p)=>s+dc[p.id]*n(p.b),0))(openMap(date+'_3')))}</b></td></tr></table>`}
+function rDay(){if(gv=='t')return hd()+rTot();return hd()+`
+<div id="tot" class="tot"></div><input id="sq" placeholder="পণ্য খুঁজুন…" value="${esc(q)}" oninput="q=this.value;list()"><div id="ls"></div>
+<h3>ড্যামেজ (লাভ থেকে বাদ নয়, ডেলিভারি অ্যামাউন্ট থেকে বাদ)</h3><div class="row"><select id="dp" style="flex:2">${S.products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><input id="dq" type="number" inputmode="decimal" placeholder="পিস" style="flex:1;width:70px"><button onclick="addDm()">যোগ</button></div><div id="dm" style="margin-top:6px"></div>`}
+function rowv(p){const a=(S.days[date+'_0']||{r:{}}).r[p.id]||{},b=(S.days[dk()]||{r:{}}).r[p.id]||{};return{a,b,o:openMap(date+'_0')[p.id],dc:openMap(date+'_3')[p.id],c:calc(p,b,0),si:g(p,a).in}}
+const inf=(p,v)=>`দিনের ওপেনিং: ${f(v.o)} + স্টক ইন: ${f(v.si)} পিস | এই গাড়ির নেট বিক্রয়: ${f(v.c.net)} পিস | বিক্রয়: ৳${f(v.c.sale)} | লাভ: ৳${f(v.c.profit)}`;
+function list(){const k=q.trim().toLowerCase();
+ $('ls').innerHTML=S.products.filter(p=>p.name.toLowerCase().includes(k)).map(p=>{const v=rowv(p);
+ const F=(t,x,y,s)=>`<h4>${t}</h4><div class="p"><div><label>কার্টন</label><input type="number" inputmode="decimal" value="${s[x]??''}" oninput="sv('${p.id}','${x}',this.value)"></div><div><label>পিস</label><input type="number" inputmode="decimal" value="${s[y]??''}" oninput="sv('${p.id}','${y}',this.value)"></div></div>`;
+ return `<details id="d_${p.id}" class="${v.si||v.c.is||v.c.rt?'on1':''}"><summary><span class="nm">${esc(p.name)}</span><span class="cs" id="c_${p.id}">${cs(p,v.dc)}</span></summary><div class="in">${F('Stock In (আজকের, দুই গাড়ির জন্য একটাই)','sc','sp',v.a)}${F('Issue (এই গাড়ি)','ic','ip',v.b)}${F('Return (এই গাড়ি)','rc','rp',v.b)}<div class="inf" id="i_${p.id}">${inf(p,v)}</div></div></details>`}).join('')}
+function sv(id,k,val){const key=(k=='sc'||k=='sp')?date+'_0':dk();const d=gd(key);(d.r[id]=d.r[id]||{})[k]=val;save();const p=S.products.find(x=>x.id==id),v=rowv(p);$('c_'+id).textContent=cs(p,v.dc);$('i_'+id).innerHTML=inf(p,v);$('d_'+id).classList.toggle('on1',!!(v.si||v.c.is||v.c.rt));tot()}
+function tot(){const d=S.days[dk()]||{r:{},dm:[]},dc=openMap(date+'_3');let a={sale:0,cost:0,profit:0,val:0};
+ S.products.forEach(p=>{const c=calc(p,d.r[p.id]||{},0);a.sale+=c.sale;a.cost+=c.cost;a.profit+=c.profit;a.val+=dc[p.id]*n(p.b)});const dv=dmVal(d);
+ const B=(t,v)=>`<div><small>${t}</small><b>৳${f(v)}</b></div>`;
+ $('tot').innerHTML=B('এই গাড়ির বিক্রয়',a.sale)+B('ক্রয় খরচ',a.cost)+B('লাভ',a.profit)+B('ড্যামেজ',dv)+B('ডেলিভারি অ্যামাউন্ট',a.sale-dv)+B('স্টকের মূল্য (বাকি)',a.val)}
+function addDm(){const v=n($('dq').value);if(!v)return;gd(dk()).dm.push({id:$('dp').value,pcs:v});save();$('dq').value='';dml();tot()}
+function delDm(i){S.days[dk()].dm.splice(i,1);save();dml();tot()}
+function dml(){const d=S.days[dk()]||{dm:[]};$('dm').innerHTML=(d.dm||[]).map((x,i)=>`<div class="card row" style="justify-content:space-between;align-items:center"><span>${esc(pname(x.id))} — ${f(x.pcs)} পিস</span><button class="r" onclick="delDm(${i})">মুছুন</button></div>`).join('')}
+function rMon(){const m={};S.products.forEach(p=>m[p.id]=n(p.o));const A={},T={sale:0,cost:0,profit:0,dm:0,days:0},DS=new Set();
+ Object.keys(S.days).sort().forEach(k=>{const d=S.days[k],ink=k.startsWith(mo);let act=false;
+ S.products.forEach(p=>{const x=d.r[p.id]||{},c=calc(p,x,m[p.id]);if(ink&&(c.is||c.rt)){act=true;const a=A[p.id]=A[p.id]||{net:0,sale:0,profit:0};a.net+=c.net;a.sale+=c.sale;a.profit+=c.profit;T.sale+=c.sale;T.cost+=c.cost;T.profit+=c.profit}m[p.id]=c.close});
+ if(ink){const v=dmVal(d);T.dm+=v;if(act||v)DS.add(k.split('_')[0])}});
+ const rows=Object.keys(A).map(id=>`<tr><td>${esc(pname(id))}</td><td>${f(A[id].net)}</td><td>${f(A[id].sale)}</td><td>${f(A[id].profit)}</td></tr>`).join('');
+ const B=(t,v)=>`<div><small>${t}</small><b>${v}</b></div>`;
+ return `<div class="bar"><input type="month" value="${mo}" onchange="if(this.value){mo=this.value;render()}"></div><div class="tot">${B('মোট বিক্রয়','৳'+f(T.sale))}${B('ক্রয় খরচ','৳'+f(T.cost))}${B('মোট লাভ','৳'+f(T.profit))}${B('ড্যামেজ','৳'+f(T.dm))}${B('ডেলিভারি অ্যামাউন্ট','৳'+f(T.sale-T.dm))}${B('কাজের দিন',DS.size)}</div><table><tr><th>পণ্য</th><th>নেট পিস</th><th>বিক্রয়</th><th>লাভ</th></tr>${rows||'<tr><td colspan=4>এই মাসে কোনো হিসাব নেই</td></tr>'}</table>`}
+function fs(v){v=v.toLowerCase();document.querySelectorAll('.pc').forEach(e=>e.style.display=e.dataset.n.includes(v)?'':'none')}
+function rSet(){const I=(id,k,v)=>`<input type="number" inputmode="decimal" value="${v}" onchange="ep('${id}','${k}',this.value)">`;
+return `<p style="color:#475569">ওপেনিং = প্রথম দিনের আগের স্টক (পিস)। এরপর প্রতিদিনের ক্লোজিং পরদিনের ওপেনিং হয়ে যায়।</p><input style="width:100%;margin-bottom:8px" placeholder="পণ্য খুঁজুন…" oninput="fs(this.value)">
+${S.products.map(p=>`<div class="card pc" data-n="${esc(p.name.toLowerCase())}"><div class="row" style="margin-bottom:6px;flex-wrap:nowrap"><input style="flex:1" value="${esc(p.name)}" onchange="ep('${p.id}','name',this.value)"><button class="r" onclick="delP('${p.id}')">✕</button></div><div class="p4"><label>১ কার্টনে পিস${I(p.id,'c',p.c)}</label><label>ওপেনিং স্টক (পিস)${I(p.id,'o',p.o||0)}</label><label>ক্রয় রেট (১ পিস)${I(p.id,'b',p.b)}</label><label>বিক্রয় রেট (১ পিস)${I(p.id,'s',p.s)}</label></div></div>`).join('')}
+<div class="row"><button onclick="addP()">+ নতুন পণ্য</button></div><h3>ব্যাকআপ</h3><div class="row"><button onclick="bk()">ব্যাকআপ ডাউনলোড</button><button class="g" onclick="$('rf').click()">ব্যাকআপ ফেরত আনুন</button><input id="rf" type="file" accept=".json" hidden onchange="rs(this)"></div><p style="color:#475569">ফোনের ব্রাউজার ডাটা মুছলে হিসাব চলে যাবে, তাই নিয়মিত ব্যাকআপ নিন।</p>`}
+function ep(id,k,v){const p=S.products.find(x=>x.id==id);p[k]=k=='name'?v:(k=='c'?(n(v)||1):n(v));save()}
+function addP(){S.products.push({id:'p'+(S.nid++),name:'নতুন পণ্য',c:1,b:0,s:0,o:0});save();render();scrollTo(0,document.body.scrollHeight)}
+function delP(id){if(confirm('পণ্যটি মুছবেন? পুরনো হিসাবেও আর দেখা যাবে না।')){S.products=S.products.filter(p=>p.id!=id);save();render()}}
+function bk(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='chalan-backup-'+tod()+'.json';a.click()}
+function rs(i){const fl=i.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.products||!o.days)throw 0;if(confirm('বর্তমান সব ডাটা বদলে যাবে। ঠিক আছে?')){S=mig(o);save();render()}}catch(e){alert('ফাইলটি ঠিক নেই')}};r.readAsText(fl)}
+mig(S);render();
+</script></body></html>
